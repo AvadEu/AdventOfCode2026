@@ -20,29 +20,38 @@ def get_cardinality_dict(arr: List[int]) -> Dict[int, int]:
     return outcome
 
 
-def get_n_most_common(cardinality_dict: Dict[int, int], n: int = 3) -> List[int]:
+def get_frequency_extremes(
+        cardinality_dict: Dict[int, int],
+        n: int = 3,
+        highest: bool = True
+        ) -> List[int]:
 
-    desc_cardinality = sorted(
+    sorted_cardinality = sorted(
         cardinality_dict.items(),
         key=lambda x: x[1],
-        reverse=True
+        reverse=highest
     )
 
-    return [pair[0] for pair in desc_cardinality[:n]]
+    return [pair[0] for pair in sorted_cardinality[:n]]
 
 
-def get_solution() -> int:
+def get_solutions() -> Dict[str, int]:
     input_data = read_input('input.txt')
 
     cardinality_dict = get_cardinality_dict(input_data)
 
-    three_most_common = get_n_most_common(cardinality_dict, 3)
+    three_most_common = get_frequency_extremes(cardinality_dict, 3, True)
+    three_least_common = get_frequency_extremes(cardinality_dict, 3, False)
 
-    solution = reduce(lambda res, curr: curr * res, three_most_common)
+    solution_p1 = reduce(lambda res, curr: curr * res, three_most_common)
+    solution_p2 = reduce(lambda res, curr: curr * res, three_least_common)
 
-    return solution
+    return {
+        "PartOne": solution_p1,
+        "PartTwo": solution_p2
+    }
 
 
 if __name__ == '__main__':
-    solution = get_solution()
+    solution = get_solutions()
     print(solution)
