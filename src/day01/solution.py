@@ -1,18 +1,17 @@
-from typing import List, Dict
 from functools import reduce
 
 
-def read_input(filename: str = 'input.txt') -> List[int]:
+def read_input(filename: str = 'input.txt') -> list[int]:
     with open(filename, 'r') as file:
-        data = [int(num) for num in file.readlines()]
+        data = [int(num) for num in file]
         return data
 
 
-def get_cardinality_dict(arr: List[int]) -> Dict[int, int]:
-    outcome = {}
+def get_cardinality_dict(arr: list[int]) -> dict[int, int]:
+    outcome: dict[int, int] = {}
 
     for num in arr:
-        if num in outcome.keys():
+        if num in outcome:
             outcome[num] += 1
         else:
             outcome[num] = 1
@@ -21,10 +20,10 @@ def get_cardinality_dict(arr: List[int]) -> Dict[int, int]:
 
 
 def get_frequency_extremes(
-        cardinality_dict: Dict[int, int],
+        cardinality_dict: dict[int, int],
         n: int = 3,
         highest: bool = True
-        ) -> List[int]:
+        ) -> list[int]:
 
     sorted_cardinality = sorted(
         cardinality_dict.items(),
@@ -35,7 +34,7 @@ def get_frequency_extremes(
     return [pair[0] for pair in sorted_cardinality[:n]]
 
 
-def get_solutions() -> Dict[str, int]:
+def get_solutions() -> dict[str, int]:
     input_data = read_input('input.txt')
 
     cardinality_dict = get_cardinality_dict(input_data)
