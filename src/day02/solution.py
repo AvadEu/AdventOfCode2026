@@ -1,4 +1,5 @@
 WAYPOINTS = ['r', 'o', 'y', 'g', 'b', 'v']
+PRIORITY = ['r', 'v', 'b', 'g', 'y', 'o']
 
 
 def read_input(path: str = 'input.txt') -> str:
@@ -27,7 +28,7 @@ class WaypointController:
         else:
             return self.wp_num - (curr_idx - next_idx)
 
-    def total_travel_cost(self, seq: str = 'obbvb') -> int:
+    def total_travel_cost(self, seq: str) -> int:
         total_cost: int = 0
         curr: str = 'r'
         for wp in seq:
@@ -35,16 +36,37 @@ class WaypointController:
             curr = wp
         return total_cost
 
+    def rearrange_seq(self, seq: str, priority: list[str] = PRIORITY) -> str:
+        frequency_map = {}
+        for char in seq:
+            if char in frequency_map:
+                frequency_map[char] += 1
+            else:
+                frequency_map[char] = 1
+
+        outcome_seq = ""
+
+        for wp in priority:
+            if wp in frequency_map:
+                outcome_seq = outcome_seq + (wp * frequency_map[wp])
+            else:
+                continue
+
+        return outcome_seq
+
 
 def solution() -> int:
     input_seq = read_input('input.txt')
 
     wp_contr = WaypointController()
 
-    sol = wp_contr.total_travel_cost(input_seq)
+    rearranged_seq = wp_contr.rearrange_seq(input_seq)
+
+    sol = wp_contr.total_travel_cost(rearranged_seq)
 
     return sol
 
 
 if __name__ == '__main__':
-    print(solution())
+    sol = solution()
+    print(sol)
