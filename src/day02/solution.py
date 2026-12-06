@@ -9,7 +9,7 @@ def read_input(path: str = 'input.txt') -> str:
 
 class WaypointController:
     def __init__(self, waypoints: list[str] = WAYPOINTS):
-        self.waypoints: list = waypoints
+        self.waypoints: list[str] = waypoints
         self.wp_num: int = len(waypoints)
         self.waypoints_map: dict[str, int] = {}
         self.create_waypoint_map()
@@ -37,7 +37,7 @@ class WaypointController:
         return total_cost
 
     def rearrange_seq(self, seq: str, priority: list[str] = PRIORITY) -> str:
-        frequency_map = {}
+        frequency_map: dict[str, int] = {}
         for char in seq:
             if char in frequency_map:
                 frequency_map[char] += 1
