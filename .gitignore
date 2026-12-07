@@ -9,3 +9,6 @@ __pycache__
 # Clang
 *.dSYM
 *.out
+
+# Test input
+tmp.txt
