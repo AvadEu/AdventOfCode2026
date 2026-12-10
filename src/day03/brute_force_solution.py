@@ -1,3 +1,17 @@
+# Solution for AdventOfCode2026 Day 03 Part One
+# This is not optimal solution
+# Counts only squares that sides are parallel to the horizontal axis
+
+# Algorithm logic
+# 1. While there are rows, for every row
+# 2. Look at every column from left -> right
+# 3. Stop at each #
+# 4. Mark it as top left vertex
+# 5. Scan for next # in that row
+# 6. Mark it top right vertex
+# 7. Check if there are matching vertex in rows below to create a square if so add it to sum
+# Repeat 5. until there are # in row
+# Repeat 3. util there are # in row
 def read_input(path: str = 'input.txt') -> list[str]:
     with open(path, 'r') as file:
         return [line.strip() for line in file]
@@ -50,16 +64,6 @@ def solution() -> None:
     res = forest.calculate_squares()
     print(res)
 
-# Algorithm logic
-# 1. While there are rows, for every row
-# 2. Look at every column from left -> right
-# 3. Stop at each #
-# 4. Mark it as top left vertex
-# 5. Scan for next # in that row
-# 6. Mark it top right vertex
-# 7. For each row with idx greater that this check if there are # in same columns
-# Repeat 5. until there are # in row
-# Repeat 3. util there are # in row
 
 
 if __name__ == '__main__':
