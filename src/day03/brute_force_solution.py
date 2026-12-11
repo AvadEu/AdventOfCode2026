@@ -1,6 +1,8 @@
-# Solution for AdventOfCode2026 Day 03 Part One
-# This is not optimal solution
-# Counts only squares that sides are parallel to the horizontal axis
+"""
+Advent Of Code 2026 by Wiktor Golimowski (AvadEu)
+Brute force solution to Part One of Day's 03 problem
+"""
+
 
 # Algorithm logic
 # 1. While there are rows, for every row
@@ -18,6 +20,7 @@ def read_input(path: str = 'input.txt') -> list[str]:
 
 
 class Forest():
+    """Main solution class"""
     def __init__(self, forest_map: list[str]) -> None:
         self.data = forest_map
         self.num_rows = len(self.data)
@@ -63,7 +66,6 @@ def solution() -> None:
 
     res = forest.calculate_squares()
     print(res)
-
 
 
 if __name__ == '__main__':
